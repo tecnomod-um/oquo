@@ -80,7 +80,7 @@ oquo:EvaluationShape
     ] ;
     
     sh:closed true ;
-        sh:ignoredProperties ( rdf:type owl:topDataProperty owl:topObjectProperty prov:influenced prov:wasInfluencedBy ) ;
+        sh:ignoredProperties ( rdf:type owl:topDataProperty owl:topObjectProperty owl:sameAs prov:influenced prov:wasInfluencedBy ) ;
     .
 
 
@@ -97,7 +97,7 @@ oquo:InstantShape
     ] ;
     
     sh:closed true ;
-    sh:ignoredProperties ( rdf:type owl:topDataProperty owl:topObjectProperty ) ;
+    sh:ignoredProperties ( rdf:type owl:topDataProperty owl:topObjectProperty owl:sameAs ) ;
     .
 
 
@@ -164,7 +164,7 @@ oquo:QualityValueShape
     ] ;
     
     sh:closed true ;
-    sh:ignoredProperties ( rdf:type owl:topDataProperty owl:topObjectProperty prov:wasInfluencedBy ) ;
+    sh:ignoredProperties ( rdf:type owl:topDataProperty owl:topObjectProperty owl:sameAs prov:wasInfluencedBy ) ;
     .
 
 
@@ -194,7 +194,7 @@ oquo:MeasurementScaleShape
     ] ;
 
     sh:closed false ;
-    sh:ignoredProperties ( rdf:type owl:topDataProperty owl:topObjectProperty ) ;
+    sh:ignoredProperties ( rdf:type owl:topDataProperty owl:topObjectProperty owl:sameAs ) ;
     .
 
 
@@ -224,12 +224,12 @@ oquo:OrdinalScaleShape
     sh:property [
         sh:path om:element ;       
         sh:minCount 2 ;
-        sh:class om:Ordered_measurement_scale_category ;
+        sh:or ( [ sh:class om:Ordered_measurement_scale_category ] [ sh:class qm:OrdinalScaleItem ] ) ;
         sh:severity sh:Violation ;
     ] ;
 
     sh:closed false ;
-    sh:ignoredProperties ( rdf:type owl:topDataProperty owl:topObjectProperty ) ;
+    sh:ignoredProperties ( rdf:type owl:topDataProperty owl:topObjectProperty owl:sameAs ) ;
     .
 
 
@@ -272,7 +272,7 @@ oquo:ObservationShape
     ] ;
     
     sh:closed true ;
-    sh:ignoredProperties ( rdf:type owl:topDataProperty owl:topObjectProperty ) ;
+    sh:ignoredProperties ( rdf:type owl:topDataProperty owl:topObjectProperty owl:sameAs ) ;
     .
 
 
@@ -308,7 +308,7 @@ oquo:MeasurementShape
     ] ;
     
     sh:closed true ;
-    sh:ignoredProperties ( rdf:type owl:topDataProperty owl:topObjectProperty ) ;
+    sh:ignoredProperties ( rdf:type owl:topDataProperty owl:topObjectProperty owl:sameAs ) ;
     .
 
 
@@ -375,7 +375,7 @@ oquo:MeasuredValueShape
     ] ;
     
     sh:closed true ;
-    sh:ignoredProperties ( rdf:type owl:topDataProperty owl:topObjectProperty prov:wasInfluencedBy ) ;
+    sh:ignoredProperties ( rdf:type owl:topDataProperty owl:topObjectProperty owl:sameAs prov:wasInfluencedBy ) ;
     .
 
 
@@ -390,7 +390,7 @@ oquo:AssetShape
     ] ;
     
     sh:closed false ; # Here we allow extra properties as the asset could be anything.
-    sh:ignoredProperties ( rdf:type owl:topDataProperty owl:topObjectProperty ) ;
+    sh:ignoredProperties ( rdf:type owl:topDataProperty owl:topObjectProperty owl:sameAs ) ;
     .
 
 
@@ -412,7 +412,6 @@ oquo:IssueShape
     
     sh:property [
         sh:path ipo:hasAsset ;
-        sh:minCount 1 ;
         sh:class ipo:Asset ;
         sh:severity sh:Violation ;
     ] ;
@@ -432,7 +431,7 @@ oquo:IssueShape
     ] ;
     
     sh:closed true ;
-    sh:ignoredProperties ( rdf:type owl:topDataProperty owl:topObjectProperty ) ;
+    sh:ignoredProperties ( rdf:type owl:topDataProperty owl:topObjectProperty owl:sameAs ) ;
     .
     
 oquo:SymptomShape
@@ -481,7 +480,7 @@ oquo:SymptomShape
     ] ;
     
     sh:closed true ;
-    sh:ignoredProperties ( rdf:type owl:topDataProperty owl:topObjectProperty ) ;
+    sh:ignoredProperties ( rdf:type owl:topDataProperty owl:topObjectProperty owl:sameAs ) ;
     .
 
 
@@ -500,7 +499,7 @@ oquo:ProvActivityShape
     ] ;
     
     sh:closed false ;
-    sh:ignoredProperties ( rdf:type owl:topDataProperty owl:topObjectProperty ) ;
+    sh:ignoredProperties ( rdf:type owl:topDataProperty owl:topObjectProperty owl:sameAs ) ;
     .
 
 oquo:ProvEntityShape
@@ -518,5 +517,5 @@ oquo:ProvEntityShape
     ] ;
     
     sh:closed false ;
-    sh:ignoredProperties ( rdf:type owl:topDataProperty owl:topObjectProperty ) ;
+    sh:ignoredProperties ( rdf:type owl:topDataProperty owl:topObjectProperty owl:sameAs ) ;
     .
