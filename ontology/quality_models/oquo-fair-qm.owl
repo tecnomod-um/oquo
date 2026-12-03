@@ -18,7 +18,7 @@
      xmlns:QualityModel="http://purl.org/net/QualityModel#">
     <owl:Ontology rdf:about="https://purl.org/oquo-fair-qm">
         <owl:versionIRI rdf:resource="https://purl.org/oquo-fair-qm/v1.0.1"/>
-        <owl:imports rdf:resource="https://purl.org/oquo-core"/>
+        <owl:imports rdf:resource="https://purl.org/oquo-core/v2.2.2"/>
         <dc:title xml:lang="en">OQUO FAIR quality model</dc:title>
         <dc:description xml:lang="en">Quality model for OQUO based on the FAIR Guiding Principles. The four FAIR principles (Findable, Accessible, Interoperable, Reusable) are modelled as quality characteristics and their sub-principles (F1-F4, A1, A1.1, A1.2, A2, I1-I3, R1, R1.1-R1.3) as subcharacteristics, related through hasSubCharacteristic. Characteristics and subcharacteristics are measured on a percentage scale (0-100) of degree of compliance.</dc:description>
         <terms:created rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-10-29</terms:created>

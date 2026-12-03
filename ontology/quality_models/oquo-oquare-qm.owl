@@ -19,7 +19,7 @@
      xmlns:QualityModel="http://purl.org/net/QualityModel#">
     <owl:Ontology rdf:about="https://purl.org/oquo-oquare-qm">
         <owl:versionIRI rdf:resource="https://purl.org/oquo-oquare-qm/v2.0.1"/>
-        <owl:imports rdf:resource="https://purl.org/oquo-core"/>
+        <owl:imports rdf:resource="https://purl.org/oquo-core/v2.2.2"/>
         <dc:title xml:lang="en">OQUO OQuaRE quality model</dc:title>
         <dc:description xml:lang="en">OQUO module that defines the OQuaRE quality model for ontologies. OQuaRE adapts the SQuaRE (ISO/IEC 25000) standard for software product quality to ontologies, defining a set of quality characteristics, namely structural, functional adequacy, reliability, operability, maintainability, compatibility, transferability and quality in use, which are refined into subcharacteristics related through hasSubCharacteristic. The module also defines the OQuaRE five categories scale, an ordinal scale ranging from 1 (not acceptable) to 5 (exceeds the requirements) on which characteristics and subcharacteristics are measured. The module extends the OQUO core, and can in turn be extended by framework modules that define metrics associated with its characteristics and the conversions from their raw scales into the OQuaRE five categories scale.</dc:description>
         <terms:created rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-10-29</terms:created>
