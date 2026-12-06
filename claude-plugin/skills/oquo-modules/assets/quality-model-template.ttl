@@ -1,0 +1,102 @@
+# Template of an OQUO quality model module (level 2).
+# Replace NAME-qm, the texts in square brackets and the examples. Delete what you do not use
+# (the cardinal or the ordinal scale). To deliver it as RDF/XML:
+#   python3 scripts/convert.py NAME-qm.ttl -o NAME-qm.owl
+
+@prefix :        <https://purl.org/NAME-qm#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix qm:      <http://purl.org/net/QualityModel#> .
+@prefix om:      <http://www.wurvoc.org/vocabularies/om-1.8/> .
+@prefix obo:     <http://purl.obolibrary.org/obo/> .
+@prefix dc:      <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix vann:    <http://purl.org/vocab/vann/> .
+@prefix foaf:    <http://xmlns.com/foaf/0.1/> .
+@prefix schema:  <http://schema.org/> .
+@prefix crop:    <http://www.cropontology.org/rdf/> .
+
+# ---------------------------------------------------------------- Header
+
+<https://purl.org/NAME-qm> a owl:Ontology ;
+    owl:versionIRI <https://purl.org/NAME-qm/v1.0.0> ;
+    owl:imports <https://purl.org/oquo-core/v2.2.2> ;
+    dc:title "OQUO [NAME] quality model"@en ;
+    dc:description "Quality model for OQUO based on [source]. [What is modelled as a characteristic and as a subcharacteristic, how they relate and on which scale they are assessed.]"@en ;
+    dc:creator <https://orcid.org/0000-0000-0000-0000> ;
+    dc:publisher "[Institution]" ;
+    dc:source <https://doi.org/10.0000/source> ;
+    dcterms:created "2026-01-01"^^xsd:date ;
+    dcterms:license <http://www.apache.org/licenses/LICENSE-2.0> ;
+    vann:preferredNamespacePrefix "NAME-qm" ;
+    vann:preferredNamespaceUri "https://purl.org/NAME-qm#" ;
+    schema:codeRepository <https://github.com/ORG/REPO> ;
+    foaf:homepage <https://example.org/model-page> ;
+    obo:IAO_0000116 "[Where the definitions were adapted from, and under which licence.]"@en .
+
+# ---------------------------------------------------------------- Characteristics
+
+# Characteristic with subcharacteristics: one 'some' per subcharacteristic and an 'only' closure.
+:XCharacteristic a owl:Class ;
+    rdfs:subClassOf qm:QualityCharacteristic ,
+        [ a owl:Restriction ; owl:onProperty qm:hasSubCharacteristic ; owl:someValuesFrom :X1Characteristic ] ,
+        [ a owl:Restriction ; owl:onProperty qm:hasSubCharacteristic ; owl:someValuesFrom :X2Characteristic ] ,
+        [ a owl:Restriction ; owl:onProperty qm:hasSubCharacteristic ;
+          owl:allValuesFrom [ a owl:Class ; owl:unionOf ( :X1Characteristic :X2Characteristic ) ] ] ;
+    rdfs:label "[NAME] X characteristic"@en ;
+    rdfs:comment "Degree to which [one-line summary]."@en ;
+    obo:IAO_0000115 "Degree to which [full definition]. For an ontology, this means [how it applies to an ontology]. It is assessed through the subcharacteristics X1 and X2."@en ;
+    obo:IAO_0000119 "[Citation or URL of the original definition]"@en ;
+    dc:source <https://doi.org/10.0000/source> ;
+    crop:acronym "X" .
+
+:X1Characteristic a owl:Class ;
+    rdfs:subClassOf qm:QualityCharacteristic ;
+    rdfs:label "[NAME] X1 [short name] characteristic"@en ;
+    rdfs:comment "Degree to which [...]."@en ;
+    obo:IAO_0000115 "Degree to which [...]."@en ;
+    obo:IAO_0000119 "[...]"@en ;
+    dc:source <https://doi.org/10.0000/source> ;
+    crop:acronym "X1" .
+
+:X2Characteristic a owl:Class ;
+    rdfs:subClassOf qm:QualityCharacteristic ;
+    rdfs:label "[NAME] X2 [short name] characteristic"@en ;
+    rdfs:comment "Degree to which [...]."@en ;
+    obo:IAO_0000115 "Degree to which [...]."@en ;
+    obo:IAO_0000119 "[...]"@en ;
+    dc:source <https://doi.org/10.0000/source> ;
+    crop:acronym "X2" .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( :XCharacteristic :X1Characteristic :X2Characteristic ) .
+
+# ---------------------------------------------------------------- Common scale: option A, cardinal
+
+:PercentageScale a owl:NamedIndividual , om:Ratio_scale ;
+    rdfs:label "[NAME] percentage scale"@en ;
+    rdfs:comment "[One line.]"@en ;
+    obo:IAO_0000115 "Ratio scale used by the [NAME] quality model to express [...], ranging from 0 ([...]) to 100 ([...]). Higher values are better. The raw values of the metrics of a framework integrated with this quality model must be converted to this scale before being aggregated. Values of metrics that measure a characteristic negatively are inverted as 100 - v."@en ;
+    obo:IAO_0000112 "A value of 75 for [characteristic] means that [...]."@en ;
+    qm:hasLowerBoundary 0.0 ;
+    qm:hasUpperBoundary 100.0 ;
+    qm:hasRankigFunction qm:HigherBest .
+
+# ---------------------------------------------------------------- Common scale: option B, ordinal
+
+:LevelCategory a owl:Class ;
+    rdfs:subClassOf qm:OrdinalScaleItem ;
+    rdfs:label "[NAME] level category"@en ;
+    obo:IAO_0000115 "Category of the ordinal scale of the [NAME] quality model. Its rank is the value of the converted quality values."@en .
+
+:LevelScale a owl:NamedIndividual , om:Ordinal_scale ;
+    rdfs:label "[NAME] three levels scale"@en ;
+    obo:IAO_0000115 "Ordinal scale of three categories, from 1 (low) to 3 (high). Values of metrics that measure a characteristic negatively are inverted as 4 - v."@en ;
+    obo:IAO_0000112 "A value of 3 for [characteristic] means that [...]."@en ;
+    qm:hasRankigFunction qm:HigherBest ;
+    om:element :Level1 , :Level2 , :Level3 .
+
+:Level1 a owl:NamedIndividual , :LevelCategory ; rdfs:label "[NAME] level 1"@en ; obo:IAO_0000115 "Low"@en ; om:rank 1 .
+:Level2 a owl:NamedIndividual , :LevelCategory ; rdfs:label "[NAME] level 2"@en ; obo:IAO_0000115 "Medium"@en ; om:rank 2 .
+:Level3 a owl:NamedIndividual , :LevelCategory ; rdfs:label "[NAME] level 3"@en ; obo:IAO_0000115 "High"@en ; om:rank 3 .

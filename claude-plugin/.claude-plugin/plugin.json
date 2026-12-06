@@ -1,0 +1,11 @@
+{
+  "name": "oquo",
+  "version": "0.1.0",
+  "description": "End-to-end workflow for OQUO (Ontology QUality Ontology): build quality models and framework modules in OWL, convert evaluation results into OQUO-compliant RDF, and validate and score them.",
+  "author": {
+    "name": "Tecnomod, Universidad de Murcia"
+  },
+  "homepage": "https://github.com/tecnomod-um/oquo",
+  "license": "Apache-2.0",
+  "keywords": ["ontology", "ontology quality", "OWL", "RDF", "OQUO", "FAIR", "OQuaRE", "SHACL"]
+}

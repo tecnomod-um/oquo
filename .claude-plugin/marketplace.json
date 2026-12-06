@@ -1,0 +1,20 @@
+{
+  "name": "oquo",
+  "owner": {
+    "name": "Tecnomod, Universidad de Murcia",
+    "url": "https://github.com/tecnomod-um"
+  },
+  "metadata": {
+    "description": "Claude plugins for OQUO, the Ontology QUality Ontology."
+  },
+  "plugins": [
+    {
+      "name": "oquo",
+      "source": "./claude-plugin",
+      "description": "End-to-end workflow for OQUO: build quality models and framework modules in OWL, convert evaluation results into OQUO-compliant RDF, and validate and score them.",
+      "homepage": "https://github.com/tecnomod-um/oquo",
+      "license": "Apache-2.0",
+      "keywords": ["ontology", "ontology quality", "OWL", "RDF", "OQUO", "FAIR", "OQuaRE", "SHACL"]
+    }
+  ]
+}
