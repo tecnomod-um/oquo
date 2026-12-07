@@ -1,0 +1,110 @@
+# Template of an OQUO framework module (level 3).
+# Replace NAME, MODEL-qm, the texts in square brackets and the examples.
+# Conversions are generated separately with scripts/generate_conversions.py. To merge them and deliver RDF/XML:
+#   python3 scripts/convert.py NAME.ttl conversions.ttl -o NAME.owl
+
+@prefix :        <https://purl.org/NAME#> .
+@prefix model:   <https://purl.org/MODEL-qm#> .
+@prefix oquo:    <https://purl.org/oquo#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix qm:      <http://purl.org/net/QualityModel#> .
+@prefix om:      <http://www.wurvoc.org/vocabularies/om-1.8/> .
+@prefix obo:     <http://purl.obolibrary.org/obo/> .
+@prefix prov:    <http://www.w3.org/ns/prov#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc:      <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix vann:    <http://purl.org/vocab/vann/> .
+@prefix foaf:    <http://xmlns.com/foaf/0.1/> .
+@prefix schema:  <http://schema.org/> .
+@prefix crop:    <http://www.cropontology.org/rdf/> .
+
+# ---------------------------------------------------------------- Header
+
+<https://purl.org/NAME> a owl:Ontology ;
+    owl:versionIRI <https://purl.org/NAME/v1.0.0> ;
+    owl:imports <https://purl.org/MODEL-qm/v1.0.0> ;
+    dc:title "OQUO [Framework] module"@en ;
+    dc:description "OQUO extension module that describes the metrics of [Framework], their raw scales and the conversions of these raw scales into the [common scale] of the [model] quality model. [How each metric or check is represented and what its raw value is.] The module also defines the types of issues that [Framework] can report."@en ;
+    dc:creator <https://orcid.org/0000-0000-0000-0000> ;
+    dc:publisher "[Institution]" ;
+    dc:source <https://doi.org/10.0000/framework-publication> ;
+    dcterms:created "2026-01-01"^^xsd:date ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    vann:preferredNamespacePrefix "NAME" ;
+    vann:preferredNamespaceUri "https://purl.org/NAME#" ;
+    schema:codeRepository <https://github.com/ORG/REPO> ;
+    foaf:homepage <https://example.org/framework> ;
+    obo:IAO_0000116 "[Origin of the metric definitions and of the conversion thresholds.]"@en .
+
+# ---------------------------------------------------------------- Metrics
+
+:ExampleMetric a owl:Class ;
+    rdfs:subClassOf qm:DerivedMeasure ,
+        [ a owl:Restriction ; owl:onProperty qm:hasScale ; owl:hasValue :ExampleMetricScale ] ,
+        [ a owl:Restriction ; owl:onProperty oquo:measuresCharacteristicPositively ; owl:someValuesFrom model:X1Characteristic ] ,
+        [ a owl:Restriction ; owl:onProperty oquo:measuresCharacteristicPositively ; owl:allValuesFrom model:X1Characteristic ] ;
+    rdfs:label "example metric"@en ;
+    rdfs:comment "[What it checks, in one line.]"@en ;
+    obo:IAO_0000115 "This metric [what it measures]. The raw value of the metric is [how it is computed], so it ranges from [a] to [b] and higher values are better. It measures [characteristic]."@en ;
+    obo:IAO_0000119 "[Framework], https://example.org/metric/EX1"@en ;
+    dc:source <https://doi.org/10.0000/framework-publication> ;
+    rdfs:seeAlso <https://example.org/metric/EX1> ;
+    crop:acronym "EX1" .
+
+# Metric that measures one characteristic positively and another negatively: one closure per property.
+:ExampleTwoWaysMetric a owl:Class ;
+    rdfs:subClassOf qm:DerivedMeasure ,
+        [ a owl:Restriction ; owl:onProperty qm:hasScale ; owl:hasValue :ExampleTwoWaysMetricScale ] ,
+        [ a owl:Restriction ; owl:onProperty oquo:measuresCharacteristicPositively ; owl:someValuesFrom model:X1Characteristic ] ,
+        [ a owl:Restriction ; owl:onProperty oquo:measuresCharacteristicPositively ; owl:allValuesFrom model:X1Characteristic ] ,
+        [ a owl:Restriction ; owl:onProperty oquo:measuresCharacteristicNegatively ; owl:someValuesFrom model:X2Characteristic ] ,
+        [ a owl:Restriction ; owl:onProperty oquo:measuresCharacteristicNegatively ; owl:allValuesFrom model:X2Characteristic ] ;
+    rdfs:label "example two ways metric"@en ;
+    rdfs:comment "[...]"@en ;
+    obo:IAO_0000115 "[...]"@en ;
+    dc:source <https://doi.org/10.0000/framework-publication> ;
+    crop:acronym "EX2" .
+
+# ---------------------------------------------------------------- Raw scales
+
+:ExampleMetricScale a owl:NamedIndividual , om:Ratio_scale , oquo:RawScale ;
+    rdfs:label "example metric scale"@en ;
+    obo:IAO_0000115 "Raw scale of the example metric: [what its values mean], ranging from 0 ([...]) to 1 ([...])."@en ;
+    qm:hasLowerBoundary 0.0 ;
+    qm:hasUpperBoundary 1.0 ;
+    qm:hasRankigFunction qm:HigherBest .
+
+:ExampleTwoWaysMetricScale a owl:NamedIndividual , om:Ratio_scale , oquo:RawScale ;
+    rdfs:label "example two ways metric scale"@en ;
+    obo:IAO_0000115 "Raw scale of the example two ways metric: [...], from 0 with no upper bound."@en ;
+    qm:hasLowerBoundary 0.0 ;
+    qm:hasRankigFunction qm:HigherBest .
+
+# ---------------------------------------------------------------- Issues
+
+:ExampleFrameworkIssue a owl:Class ;
+    rdfs:subClassOf oquo:IssueByNonConformity ;
+    rdfs:label "[Framework] issue"@en ;
+    skos:definition "Issue of non conformity with [model] detected by [Framework]. [When it is reported.]"@en .
+
+:ExampleTermWithoutDefinitionIssue a owl:Class ;
+    rdfs:subClassOf :ExampleFrameworkIssue , oquo:MinorIssue ;
+    rdfs:label "term without definition issue"@en ;
+    skos:definition "The term, which is the host asset of the issue, has no definition."@en ;
+    oquo:hasRecommendation "Add a definition to every term of the ontology."@en ;
+    rdfs:seeAlso <https://example.org/test/EX1> .
+
+# ---------------------------------------------------------------- Software agent
+
+:example-software-agent a owl:NamedIndividual , prov:SoftwareAgent ;
+    rdfs:label "[framework] software agent" ;
+    rdfs:comment "Software that implements [Framework]."@en ;
+    obo:IAO_0000115 "The software implementation of [Framework], [what it does and what it returns]. It acts as the agent of the evaluations whose results are described with this module."@en ;
+    obo:IAO_0000119 "[Full citation of the framework publication]"@en ;
+    dc:creator <https://orcid.org/0000-0000-0000-0001> ;
+    dc:source <https://doi.org/10.0000/framework-publication> ;
+    schema:codeRepository <https://github.com/ORG/FRAMEWORK> ;
+    foaf:homepage <https://example.org/framework> .
