@@ -1,7 +1,7 @@
 # Ontology QUality Ontology (OQUO)
-The Ontology QUality Ontology (OQUO - [https://purl.org/oquo-core](https://purl.org/oquo-core)) lets you publish ontology evaluation results as linked data and compare or combine results from different evaluation frameworks. OQUO is a modular ontology that contains the semantic definitions to represent quality models based on metrics, characteristics and subcharacteristics; in addition to the entities needed to represent ontology evaluations.
+The Ontology QUality Ontology (OQUO - [https://purl.org/oquo-core](https://purl.org/oquo-core)) lets you publish quality evaluation results as linked data and compare or combine results from different evaluation frameworks. OQUO is a modular ontology that contains the semantic definitions to represent quality models based on metrics, characteristics and subcharacteristics, in addition to the entities needed to represent evaluations. It was developed for ontologies, but the evaluated resource can be anything identified by an IRI, such as a knowledge graph.
 
-The core module, oquo-core, contains the common entities needed to represent quality models and evaluations. Quality models and evaluation frameworks are integrated in modules that import it, such as the quality models [oquo-oquare-qm](https://purl.org/oquo-oquare-qm) and [oquo-fair-qm](https://purl.org/oquo-fair-qm), and the frameworks [oquo-huron](https://purl.org/oquo-huron), [oquo-oquare](https://purl.org/oquo-oquare) and [oquo-ontoenrich](https://purl.org/oquo-ontoenrich), each with its own namespace.
+The core module, oquo-core, contains the common entities needed to represent quality models and evaluations. Quality models and evaluation frameworks are integrated in modules that import it, such as the quality models [oquo-oquare-qm](https://purl.org/oquo-oquare-qm), [oquo-fair-qm](https://purl.org/oquo-fair-qm) and [oquo-oquarekg-qm](https://purl.org/oquo-oquarekg-qm), and the frameworks [oquo-huron](https://purl.org/oquo-huron), [oquo-oquare](https://purl.org/oquo-oquare), [oquo-ontoenrich](https://purl.org/oquo-ontoenrich), [oquo-foops](https://purl.org/oquo-foops), [oquo-ofaire](https://purl.org/oquo-ofaire), [oquo-oquarekg](https://purl.org/oquo-oquarekg) and [oquo-kgheartbeat](https://purl.org/oquo-kgheartbeat), each with its own namespace (see [Available modules](#available-modules)).
 
 The module oquo-core is the result of reusing and aligning 5 different ontologies:
 
@@ -22,12 +22,35 @@ OQUO is used in three layers, each one an ontology that imports the one below:
 <img src="./assets/oquo_modules_main_readme.png" width="1000">
 
 1. **The core** ([oquo-core](https://purl.org/oquo-core)) provides the generic vocabulary: quality characteristics and measures, scales, scale conversions, issues, evaluations and their provenance.
-2. **A quality model module** extends the core with a quality model: the characteristics to be assessed and the scale on which they are assessed, which is shared by all the frameworks that use the model. The repository includes two:
+2. **A quality model module** extends the core with a quality model: the characteristics to be assessed and the scale on which they are assessed, which is shared by all the frameworks that use the model. Three are available:
    - [oquo-oquare-qm](https://purl.org/oquo-oquare-qm), the OQuaRE quality model for ontologies, based on SQuaRE (ISO/IEC 25000), with an ordinal scale of five categories (`oquo-oquare-qm:OquareFiveCategoriesScale`).
    - [oquo-fair-qm](https://purl.org/oquo-fair-qm), the FAIR Guiding Principles as a quality model, with a percentage scale of degree of compliance (`oquo-fair-qm:PercentageScale`, from 0 to 100).
+   - [oquo-oquarekg-qm](https://purl.org/oquo-oquarekg-qm), the OQuaRE-KG quality model for knowledge graphs, with 7 characteristics and 16 subcharacteristics and an ordinal scale of five categories (`oquo-oquarekg-qm:OquareKGFiveCategoriesScale`).
 3. **A framework module** extends a quality model with the metrics of an evaluation framework or tool, and states how they relate to the characteristics and the scale of the model. For example, [oquo-huron](https://purl.org/oquo-huron), [oquo-oquare](https://purl.org/oquo-oquare) and [oquo-ontoenrich](https://purl.org/oquo-ontoenrich) extend oquo-oquare-qm. Several frameworks can extend the same quality model, so their results can be compared and combined on its scale.
 
 Evaluation results are then described with the classes and individuals of the framework module, for example with the [tools](#tools-to-implement-oquo) below.
+
+### Available modules
+
+| Module | Level | Extends | Describes | Maintained in |
+|---|---|---|---|---|
+| [oquo-core](https://purl.org/oquo-core) | Core | – | Generic vocabulary | This repository |
+| [oquo-oquare-qm](https://purl.org/oquo-oquare-qm) | Quality model | oquo-core | OQuaRE, for ontologies | This repository |
+| [oquo-fair-qm](https://purl.org/oquo-fair-qm) | Quality model | oquo-core | FAIR Guiding Principles | This repository |
+| [oquo-oquarekg-qm](https://purl.org/oquo-oquarekg-qm) | Quality model | oquo-core | OQuaRE-KG, for knowledge graphs | [oquare-kg](https://github.com/tecnomod-um/oquare-kg) |
+| [oquo-oquare](https://purl.org/oquo-oquare) | Framework | oquo-oquare-qm | OQuaRE metrics | [oquare](https://github.com/tecnomod-um/oquare) |
+| [oquo-huron](https://purl.org/oquo-huron) | Framework | oquo-oquare-qm | HURON, human readability of ontologies | [huron](https://github.com/tecnomod-um/huron) |
+| [oquo-ontoenrich](https://purl.org/oquo-ontoenrich) | Framework | oquo-oquare-qm | OntoEnrich, lexical regularities | https://github.com/tecnomod-um/oquo-ontoenrich |
+| [oquo-foops](https://purl.org/oquo-foops) | Framework | oquo-fair-qm | FOOPS! checks | [oquo-use-cases](https://github.com/tecnomod-um/oquo-use-cases) |
+| [oquo-ofaire](https://purl.org/oquo-ofaire) | Framework | oquo-fair-qm | O'FAIRe questions | [oquo-use-cases](https://github.com/tecnomod-um/oquo-use-cases) |
+| [oquo-oquarekg](https://purl.org/oquo-oquarekg) | Framework | oquo-oquarekg-qm | OQuaRE-KG metrics | [oquare-kg](https://github.com/tecnomod-um/oquare-kg) |
+| [oquo-kgheartbeat](https://purl.org/oquo-kgheartbeat) | Framework | oquo-oquarekg-qm | KGHeartBeat metrics computed from the content of a graph | [oquo-use-cases](https://github.com/tecnomod-um/oquo-use-cases) |
+
+Each module has a persistent IRI and a version IRI (e.g. `https://purl.org/oquo-core/v2.2.2`), and imports a specific version of the module it extends. The modules of frameworks developed by third parties (FOOPS!, O'FAIRe and KGHeartBeat) are maintained with the use cases.
+
+### Use cases
+
+The repository [oquo-use-cases](https://github.com/tecnomod-um/oquo-use-cases) ([Zenodo](https://doi.org/10.5281/zenodo.24934891)) contains reproducible evaluations with six frameworks and three quality models: oquo-core evaluated with FOOPS! and O'FAIRe (FAIR) and with HURON and OQuaRE (OQuaRE), and a subset of the Monarch knowledge graph evaluated with OQuaRE-KG and KGHeartBeat (OQuaRE-KG). For each framework, it includes the results as returned by the tool, the OQUO-compliant results, and the script that reproduces the evaluation. They are a good starting point to integrate a new framework.
 
 ### What a quality model module contains
 
@@ -130,6 +153,7 @@ Prefixes:
 @prefix oquo-huron: <https://purl.org/oquo-huron#> .
 @prefix oquo-oquare: <https://purl.org/oquo-oquare#> .
 @prefix oquo-ontoenrich: <https://purl.org/oquo-ontoenrich#> .
+@prefix oquo-oquarekg-qm: <https://purl.org/oquo-oquarekg-qm#> .
 ```
 
 These prefixes are also used in the rest of this document.
