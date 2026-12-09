@@ -10,8 +10,8 @@ OQUO (https://github.com/tecnomod-um/oquo) describes quality models and evaluati
 | Level | Contents | Published examples |
 |---|---|---|
 | 1. Core (`oquo-core`) | Generic vocabulary: characteristics, measures, scales, conversions, evaluations, issues and provenance | `https://purl.org/oquo-core/v2.2.2` |
-| 2. Quality model | Characteristics, subcharacteristics and the **common scale** on which they are assessed. No metrics | `oquo-oquare-qm` (ordinal, 5 categories) and `oquo-fair-qm` (percentage 0–100) |
-| 3. Framework | The metrics of a tool, their raw scales, the characteristics they measure, conversions to the common scale, issue types and the software agent | `oquo-huron`, `oquo-oquare`, `oquo-foops`, `oquo-ofaire` |
+| 2. Quality model | Characteristics, subcharacteristics and the **common scale** on which they are assessed. No metrics | `oquo-oquare-qm` (ontologies; ordinal, 5 categories), `oquo-fair-qm` (FAIR principles; percentage 0–100) and `oquo-oquarekg-qm` (knowledge graphs; ordinal, 5 categories) |
+| 3. Framework | The metrics of a tool, their raw scales, the characteristics they measure, conversions to the common scale, issue types and the software agent | `oquo-huron`, `oquo-oquare` (OQuaRE model); `oquo-foops`, `oquo-ofaire` (FAIR model); `oquo-oquarekg`, `oquo-kgheartbeat` (OQuaRE-KG model) |
 
 This skill builds levels 2 and 3. **The core is never modified.**
 
@@ -35,7 +35,7 @@ Ask the user for anything that is missing. Each of these decisions changes what 
 1. **New quality model or an existing one?** If the framework measures the characteristics of a model that already exists, only the framework module is needed, and it imports that model. Its results can then be combined with those of other frameworks of the same model. If the framework defines its own characteristics, both modules are needed.
 2. **What is the common scale of the model?** It can be ordinal with categories (like OQuaRE) or cardinal with bounds (like the FAIR percentage), and it always has a ranking function (`HigherBest` or `LowerBest`). A scale from another model **cannot be reused** without importing that whole model.
 3. **What is the source?** The publication (DOI) of the model or framework, the authors' ORCIDs, the repository and the licence.
-4. **Where do the conversion thresholds come from?** Every threshold must be citable: the framework documentation, a publication or a documented empirical analysis. Do not invent thresholds. If there are none, ask, or leave the metric without a conversion (an informative metric) and say so.
+4. **Where do the conversion thresholds come from?** Every threshold must have a documented origin: the framework documentation, a publication, a documented empirical analysis, or a proposal that the user explicitly asked for and approved, justified in `obo:IAO_0000116`. Do not choose thresholds on your own initiative.
 5. **Which names will be used?** The module name must be the same in the PURL (`https://purl.org/<name>`), the namespace (`https://purl.org/<name>#`), the preferred prefix and the file (`<name>.owl`). By convention, quality models end in `-qm`.
 
 ## Workflow
@@ -46,7 +46,7 @@ Read `references/quality-model.md` and start from `assets/quality-model-template
 
 1. **Header.** Fill it in following `references/metadata.md`. Import the core **by its version IRI** and declare `owl:versionIRI`.
 2. **Characteristics and subcharacteristics.** Each one is a subclass of `qm:QualityCharacteristic`. A characteristic with subcharacteristics has one `qm:hasSubCharacteristic some <Sub>` restriction per subcharacteristic, and an `only` closure with the union of all of them. All the characteristics go in one `owl:AllDisjointClasses`.
-3. **Texts.** Each characteristic has `rdfs:label`, a full definition (`obo:IAO_0000115`), a short `rdfs:comment`, its acronym if it has one, and the source of the definition (`obo:IAO_0000119`). Definitions start with "Degree to which…" and explain what the characteristic means when the evaluated resource is an ontology.
+3. **Texts.** Each characteristic has `rdfs:label`, a full definition (`obo:IAO_0000115`), a short `rdfs:comment`, its acronym if it has one, and the source of the definition (`obo:IAO_0000119`). Definitions start with "Degree to which…" and explain what the characteristic means when the evaluated resource is an ontology, or the kind of resource the model is for, such as a knowledge graph.
 4. **Common scale.** It is an individual of an OM scale class with `qm:hasRankigFunction`, `rdfs:label` and a definition. A cardinal scale also has its bounds. An ordinal scale has categories, which are individuals of a class of the module that is a subclass of `qm:OrdinalScaleItem`, each with `om:rank`; the scale links them with `om:element`. Add a usage example (`obo:IAO_0000112`) that explains how to read a value.
 
 ### B. Framework module (level 3)
@@ -89,7 +89,7 @@ Once the framework module is published, the framework's results can be converted
 
 ## How to work
 
-- **Copy the patterns of the published modules; do not invent new structures.** If a detail is missing, clone `tecnomod-um/oquo` (core and quality models), `tecnomod-um/huron` (`ontology/oquo-huron.owl`) and `tecnomod-um/oquo-use-cases` (`FAIR/*/oquo_module/`) and look at how it is done. PURLs are not always reachable from a shell, but GitHub usually is.
+- **Copy the patterns of the published modules; do not invent new structures.** If a detail is missing, clone `tecnomod-um/oquo` (core and quality models), `tecnomod-um/huron` (`ontology/oquo-huron.owl`), `tecnomod-um/oquare` (`oquare_ontology/oquo-oquare.owl`), `tecnomod-um/oquare-kg` (`ontology/oquo-oquarekg-qm.owl` and `ontology/oquo-oquarekg.owl`) and `tecnomod-um/oquo-use-cases` (`FAIR/*/oquo_module/` and `OQuaRE-KG/KGHEARTBEAT/oquo_module/`) and look at how it is done. PURLs are not always reachable from a shell, but GitHub usually is.
 - **Keep the ontology's names exactly as they are.** The property is called `qm:hasRankigFunction`, with the typo inherited from QMO. Do not "fix" it.
 - **Deliver the whole module in one file**, without fragments to paste by hand, unless the user asks for a single change. If the user works in Protégé, deliver RDF/XML produced with `scripts/convert.py`, merging the module and its conversions. Otherwise, deliver Turtle.
 - **Check before saying something is right.** If the user asks you to review a module or compare versions, compare the graphs with rdflib (isomorphism, triples only in one of them, entities declared in two files) and give the figures.

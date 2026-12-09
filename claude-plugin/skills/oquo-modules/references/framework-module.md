@@ -173,7 +173,7 @@ Tools generate observations with the module's IRIs: `metricUsedIRI` (the metric)
 - [ ] Every metric has a superclass, `qm:hasScale value`, associations with their closures, label, definition, comment, acronym, `dc:source` and `rdfs:seeAlso` if it exists.
 - [ ] Every metric has its raw scale with an OM type, ranking function, label and definition (and bounds or categories).
 - [ ] Every non-informative metric has a conversion to the common scale that covers the whole range or all the categories.
-- [ ] The thresholds have a citable origin, documented in the header (`obo:IAO_0000116`) or in the definition.
+- [ ] The thresholds have a documented origin (documentation, publication, empirical analysis or an approved proposal), stated in the header (`obo:IAO_0000116`) or in the definition.
 - [ ] There are issue types if the tool reports problems.
 - [ ] The software agent has the authors, source, homepage and repository of the framework.
 - [ ] `scripts/validate_module.py --reason` reports no errors.

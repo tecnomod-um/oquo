@@ -26,13 +26,13 @@ These criteria were agreed while building the published modules. Follow them. If
 
 - **Polarity refers to the common scale.** If a metric measures a characteristic positively, its converted value is used as is. If it measures it negatively, it is inverted on the common scale at aggregation (in OQuaRE, `6 − v`). So polarity is not "fixed" by changing the conversion or the ranking function.
 - **The ranking function describes the raw scale.** It says whether a higher value of the metric is better according to the framework itself. The conversion is what carries that criterion to the common scale.
-- **Metric–characteristic associations:** when the framework defines them (for example, the classification of FOOPS! checks or O'FAIRe questions by FAIR principle), they are respected and cited. When it does not, the people responsible for the model decide them, and you have to ask them. Do not invent them.
+- **Metric–characteristic associations:** when the framework defines them (for example, the classification of FOOPS! checks or O'FAIRe questions by FAIR principle), they are respected and cited. When it does not, the people responsible for the model decide them: ask them, or propose associations if they explicitly ask you to, and document that they were approved. Do not choose them on your own initiative.
 - **Informative metrics:** if a metric has no good-or-bad criterion, it is modelled without a conversion and its definition says so. Bear in mind that it then takes no part in aggregation.
 - **Non-numeric values:** some metrics can return a non-numeric value (NaN) in certain cases. For example, HURON's *systematic naming* does so when the ontology has no lexical regularities. Document that case in the definition. Those values are not converted.
 
 ## Conversions
 
-- **Every threshold must have a citable origin.** In the published modules, the OQuaRE thresholds come from its documentation; the HURON ones, from the distribution of its metrics over the OBO Foundry ontologies, grouped into five ranges; FOOPS! multiplies the ratio by 100; and O'FAIRe gives each number of credits the corresponding percentage of the question's maximum.
+- **Every threshold must have a documented origin.** In the published modules, the OQuaRE thresholds come from its documentation; the HURON ones, from the distribution of its metrics over the OBO Foundry ontologies, grouped into five ranges; FOOPS! multiplies the ratio by 100; O'FAIRe gives each number of credits the corresponding percentage of the question's maximum; and the KGHeartBeat ones were proposed by Claude at the request of the authors of the module, who approved them (defect proportions with thresholds 0.80/0.90/0.95/0.99, coverage proportions in quintiles).
 - **Full coverage:** the whole range must be covered, with no gaps or overlaps. Check that no possible value always ends in the same category. For example, if a metric is a ratio between 0 and 1, thresholds designed for counts would always put it in the same category.
 - **Conversions can be chained.** The tool also applies conversions whose input is the output scale of another conversion. Avoid creating cycles.
 
