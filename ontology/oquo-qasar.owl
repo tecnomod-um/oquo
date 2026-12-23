@@ -16,6 +16,7 @@
      xmlns:obo="http://purl.obolibrary.org/obo/"
      xmlns:dc="http://purl.org/dc/elements/1.1/">
     <owl:Ontology rdf:about="https://purl.org/oquo-qasar">
+        <owl:versionIRI rdf:resource="https://purl.org/oquo-qasar/v1.0.0"/>
         <owl:imports rdf:resource="https://purl.org/oquo-oquare/v1.0.0"/>
         <owl:imports rdf:resource="https://purl.org/oquo-huron/v1.0.0"/>
         <owl:imports rdf:resource="https://purl.org/oquo-ontoenrich/v1.0.0"/>
